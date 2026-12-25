@@ -1,4 +1,5 @@
-Put these files here (they are not committed):
+Put `Cleaned_Dataset.xlsx` here, or the five raw files below (none are committed):
+
 
 - transactions.xlsx
 - competitor_prices.xlsx

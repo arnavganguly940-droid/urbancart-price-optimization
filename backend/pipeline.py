@@ -1,4 +1,5 @@
-"""Builds the SKU recommendations from the five Excel files in data/.
+"""Builds the SKU recommendations from data/Cleaned_Dataset.xlsx,
+or from the five raw Excel files if that is not there.
 Same logic as the notebook. Run: python backend/pipeline.py
 """
 import json
@@ -26,7 +27,21 @@ def wavg(values, weights):
     return np.average(values, weights=weights) if weights.sum() > 0 else values.mean()
 
 
+def load_cleaned(path):
+    panel = pd.read_excel(path, sheet_name="Weekly Panel").rename(columns={
+        "SKUID": "SKU_ID", "Product Name": "Product_Name", "Week Start Date": "Week_Start_Date",
+        "Quantity Sold": "Quantity_Sold", "Avg Effective Price(INR)": "Price", "On Promo": "On_Promo",
+        "Avg Competitor Price INR": "Competitor_Price_INR", "Base Cost(INR)": "Base_Cost_INR",
+    })
+    panel["Week_Start_Date"] = pd.to_datetime(panel["Week_Start_Date"])
+    panel["Month"] = panel["Week_Start_Date"].dt.month
+    return panel
+
+
 def build_panel():
+    cleaned = DATA / "Cleaned_Dataset.xlsx"
+    if cleaned.exists():
+        return load_cleaned(cleaned)
     tx = pd.read_excel(DATA / "transactions.xlsx")
     cp = pd.read_excel(DATA / "competitor_prices.xlsx")
     pm = pd.read_excel(DATA / "product_master.xlsx")

@@ -24,7 +24,7 @@ These are model estimates from past data, not results of a live price test.
 
 ## Running it
 
-Copy the Excel files into `data/` (see `data/README.md`), then:
+Copy `Cleaned_Dataset.xlsx` (or the five raw files, see `data/README.md`) into `data/`, then:
 
     pip install -r requirements.txt
     python backend/pipeline.py
