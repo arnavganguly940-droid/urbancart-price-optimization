@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+.scroll { max-height: 420px; overflow: auto; margin-top: .75rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid #ddd; }
+th:first-child, td:first-child { text-align: left; }
+th { position: sticky; top: 0; background: #fff; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #eef3fb; }
+input[type=range] { width: 100%; }

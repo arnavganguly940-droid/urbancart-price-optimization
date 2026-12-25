@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UrbanCart price recommendations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>UrbanCart price recommendations</h1>
+  <p id="summary">Loading…</p>
+
+  <label>Category <select id="category"><option value="">All</option></select></label>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Product</th><th>Elasticity</th><th>Current ₹</th><th>Suggested ₹</th><th>Change</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <h2>Try a price change</h2>
+  <p>Click a product above, then move the slider.</p>
+  <div id="sim" hidden>
+    <strong id="sim-name"></strong><br>
+    <input type="range" id="slider" min="-15" max="15" step="0.5" value="0">
+    <p id="sim-result"></p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
